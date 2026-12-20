@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>استودیوی اسپیروگراف</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="استودیوی تعاملی اسپیروگراف با منحنی‌های درون‌چرخ و برون‌چرخ، پالت‌های رنگی و ضبط ویدیو">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">
+<style>
+:root{--bg:#120a24;--panel:#1d1238;--ink:#f3ecff;--mute:#a999cf;--gold:#e8c46a;--line:#3a2a66;color-scheme:dark;box-sizing:border-box}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;height:100%;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}
+body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px}
+canvas{max-width:100%;max-height:100%;border:1px solid var(--line);border-radius:4px}
+#ui{background:var(--panel);border-top:1px solid var(--line);padding:10px 14px;max-height:48vh;overflow-y:auto}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px}
+@media(min-width:760px){.row{grid-template-columns:repeat(4,1fr)}}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px}
+label b{color:var(--ink);font-weight:400}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,select{font:inherit;font-size:14px;color:var(--ink);background:#2a1c4f;border:1px solid var(--line);border-radius:6px;padding:7px 12px}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.rec{background:#5a1f4a;border-color:#9a3a7a}button.rec.on{background:#b3263e}
+#clean{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:8px;opacity:.5;display:none;z-index:5}
+#clean:hover{opacity:1}
+body.clean #ui{display:none}body.clean #clean{display:block}body.clean #stage{padding:0}body.clean canvas{border:0}
+#pv{margin-top:10px;display:none;max-width:min(100%,360px);border-radius:6px}
+p.note{font-size:12px;color:var(--mute);margin:8px 0 0;line-height:1.8}
+.tabs{display:flex;gap:6px;margin-bottom:10px;position:sticky;top:-10px;background:var(--panel);padding:6px 0;z-index:2}
+.tab{flex:1;text-align:center}
+.tab.on{background:var(--gold);color:#1d1238;border-color:var(--gold);font-weight:700}
+.pane{display:none}.pane.on{display:block}
+.grp{border:1px solid var(--line);border-radius:8px;padding:8px 10px 10px;margin-bottom:10px}
+.gt{display:block;font-size:12px;color:var(--gold);margin-bottom:6px}
+.grp .btns{margin-top:0}
+.grp select{flex:1 1 150px}
+.tg.on{border-color:var(--gold);color:var(--gold)}
+#rec{width:100%;padding:12px;font-size:15px}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv" width="1080" height="1920" aria-label="بوم رسم اسپیروگراف"></canvas></div>
+<button id="clean" type="button">خروج از حالت ضبط</button>
+<div id="ui">
+ <div class="tabs" role="tablist" aria-label="تنظیمات اسپیروگراف">
+  <button class="tab on" id="tab-p1" role="tab" aria-selected="true" aria-controls="p1" data-t="p1">منحنی</button><button class="tab" id="tab-p2" role="tab" aria-selected="false" aria-controls="p2" data-t="p2">ظاهر</button><button class="tab" id="tab-p3" role="tab" aria-selected="false" aria-controls="p3" data-t="p3">نمایش</button><button class="tab" id="tab-p4" role="tab" aria-selected="false" aria-controls="p4" data-t="p4">ضبط</button>
+ </div>
+ <section id="p1" class="pane on" role="tabpanel" aria-labelledby="tab-p1">
+  <div class="grp"><span class="gt">نوع و نمونه</span><div class="btns">
+   <select id="mode" title="نوع منحنی"><option value="hypo">درون‌چرخ (Hypotrochoid)</option><option value="epi">برون‌چرخ (Epitrochoid)</option></select>
+   <select id="pre" aria-label="نمونهٔ آماده"></select>
+   <button id="again" type="button">رسم دوباره</button>
+  </div></div>
+  <div class="grp"><span class="gt">پارامترها</span><div class="row">
+   <label>چرخ ثابت R <b id="vR"></b><input id="R" type="range" min="20" max="120" value="96"></label>
+   <label>چرخ متحرک r <b id="vr"></b><input id="r" type="range" min="3" max="100" value="44"></label>
+   <label>فاصلهٔ قلم d <b id="vd"></b><input id="d" type="range" min="1" max="150" value="62"></label>
+   <label>سرعت <b id="vs"></b><input id="s" type="range" min="1" max="40" value="12"></label>
+  </div>
+  <p class="note">اثر پارامترها: نسبت R به r تعداد گره‌ها را تعیین می‌کند؛ d در برابر r منحنی را نرم، تیز یا حلقه‌دار می‌کند؛ درون‌چرخ یا برون‌چرخ بودن، جهت غلتیدن چرخ را عوض می‌کند.</p></div>
+ </section>
+ <section id="p2" class="pane" role="tabpanel" aria-labelledby="tab-p2">
+  <div class="grp"><span class="gt">رنگ و ردپا</span><div class="btns">
+   <select id="pal" title="پالت رنگی"></select>
+   <select id="trail" title="مدل ردپا"><option value="full">ردپا: کامل</option><option value="comet">ردپا: دنبالهٔ دنباله‌دار</option><option value="ghost">ردپا: شبح + نور</option><option value="dots">ردپا: نقطه‌ای</option><option value="ribbon">ردپا: روبان درخشان</option></select>
+  </div></div>
+  <div class="grp"><span class="gt">نما</span><div class="btns">
+   <select id="view" title="نما"><option value="2d">نمای دوبعدی</option><option value="3d">نمای سه‌بعدی چرخان</option></select>
+  </div>
+  <p class="note">نمای سه‌بعدی فقط تداعی عمق است؛ ارتفاع z و سایهٔ کف قرارداد بصری‌اند و بخشی از اسپیروگراف استاندارد نیستند.</p></div>
+ </section>
+ <section id="p3" class="pane" role="tabpanel" aria-labelledby="tab-p3">
+  <div class="grp"><span class="gt">لایه‌های روی بوم</span><div class="btns">
+   <button id="gears" class="tg on" type="button" aria-pressed="true">چرخ‌دنده‌ها: روشن</button>
+   <button id="fm" class="tg on" type="button" aria-pressed="true">فرمول: روشن</button>
+   <button id="cap" class="tg on" type="button" aria-pressed="true">روایت: روشن</button>
+  </div></div>
+  <div class="grp"><span class="gt">پخش</span><div class="btns">
+   <button id="auto" class="tg" type="button" aria-pressed="false">پخش خودکار: خاموش</button>
+  </div></div>
+ </section>
+ <section id="p4" class="pane" role="tabpanel" aria-labelledby="tab-p4">
+  <div class="grp"><span class="gt">قاب</span><div class="btns">
+   <select id="ar"><option value="1080,1920">عمودی ۹:۱۶</option><option value="1080,1080">مربع ۱:۱</option><option value="1920,1080">افقی ۱۶:۹</option></select>
+  </div></div>
+  <div class="grp"><span class="gt">ضبط</span>
+   <div class="btns"><button id="rec" class="rec" type="button">شروع ضبط ویدیو</button><button id="cleanBtn" type="button">حالت ضبط تمام‌صفحه</button></div>
+   <video id="pv" controls playsinline></video>
+   <p class="note" id="msg" role="status">ضبط داخلی خروجی WebM می‌دهد؛ اگر روی دستگاهت کار نکرد، «حالت ضبط تمام‌صفحه» را با ضبط صفحه به کار ببر.</p>
+  </div>
+ </section>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const P={R:96,r:44,d:62,s:12,mode:'hypo',gears:true,auto:false,cap:true,fm:true};
+const PRESETS=[['کلاسیک ۹۶/۴۴',96,44,62,'hypo'],['گل پنج‌پر',100,60,80,'hypo'],['ستارهٔ تیز (d=r)',100,25,25,'hypo'],['موج‌های بلند',80,17,90,'hypo'],['برون‌چرخ نرم',50,30,40,'epi'],['مندلای پیچیده',105,37,95,'hypo'],['برون‌چرخ پرتراکم',40,13,35,'epi'],['برون‌چرخ تیز (d=r)',60,20,20,'epi']];
+const PAL={apollyon:{n:'بنفش آپولیون',h:[270,380],s:85,l:70,bg:['#2a1550','#0d0719']},gold:{n:'زرین نسخهٔ خطی',h:[34,54],s:78,l:62,bg:['#3b2a12','#120a05']},ice:{n:'یخ و فیروزه',h:[165,225],s:75,l:62,bg:['#0e3a4a','#050f18']},aurora:{n:'شفق',h:[330,410],s:85,l:62,bg:['#4a1030','#12050b']},mono:{n:'تک‌رنگ سفید',h:[0,0],s:0,l:72,bg:['#2a2a2a','#050505']},neon:{n:'نئون آبی‌سبز',h:[205,140],s:100,l:58,bg:['#06222b','#02070b'],neon:true}};
+$('pre').innerHTML='<option value="-1">نمونه‌های آماده</option>'+PRESETS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+$('pal').innerHTML=Object.entries(PAL).map(([k,v])=>`<option value="${k}">پالت: ${v.n}</option>`).join('');
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const MAX_POINTS=24000,STEP=.03;
+const X=new Float32Array(MAX_POINTS),Y=new Float32Array(MAX_POINTS),Z=new Float32Array(MAX_POINTS),PX=new Float32Array(MAX_POINTS),PY=new Float32Array(MAX_POINTS),PF=new Float32Array(MAX_POINTS);
+let n=0,projectedCount=0,t=0,tMax=0,g=1,ext=1,ay=0,last=0,rec=null,chunks=[],autoTimer=0,recordingUrl='';
+function pos(tt){
+ const {R,r,d,mode}=P,c=mode==='hypo'?R-r:R+r,k=c/r;
+ const x=mode==='hypo'?c*Math.cos(tt)+d*Math.cos(k*tt):c*Math.cos(tt)-d*Math.cos(k*tt);
+ const y=c*Math.sin(tt)-d*Math.sin(k*tt);
+ return[x,y,ext*.5*Math.sin(k*tt+tt)];
+}
+function setup(){
+ const [w,h]=$('ar').value.split(',').map(Number);
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+ for(const key of['R','r','d','s']){P[key]=Number($(key).value);$('v'+key).textContent=P[key];}
+ P.mode=$('mode').value;g=gcd(P.R,P.r);tMax=Math.PI*2*P.r/g;
+ ext=P.mode==='hypo'?Math.abs(P.R-P.r)+P.d:P.R+P.r+P.d;
+ n=0;projectedCount=0;t=0;
+ if(autoTimer){clearTimeout(autoTimer);autoTimer=0;}
+}
+const scale=()=>.42*Math.min(cv.width,cv.height)/ext;
+function proj(i){
+ if($('view').value==='2d'){PX[i]=X[i];PY[i]=Y[i];PF[i]=1;return;}
+ const ax=.95,ca=Math.cos(ay),sa=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
+ const x=X[i],y=Y[i],z=Z[i],a=x*ca+z*sa,b=-x*sa+z*ca,c=y*cx-b*sx;
+ const depth=Math.max(.5,1-b/(3.2*ext));
+ PX[i]=a*depth;PY[i]=c*depth;PF[i]=depth;
+}
+function typeNames(){
+ const {r,d,mode}=P,h=mode==='hypo';
+ if(d===r)return[h?'hypocycloid':'epicycloid',h?'هیپوسایکلوئید (Hypocycloid)':'اپی‌سایکلوئید (Epicycloid)'];
+ if(d<r)return[h?'curtate hypotrochoid':'curtate epitrochoid',(h?'هیپوتروکوئید کوتاه (Curtate)':'اپی‌تروکوئید کوتاه (Curtate)')];
+ return[h?'prolate hypotrochoid':'prolate epitrochoid',(h?'هیپوتروکوئید کشیده (Prolate)':'اپی‌تروکوئید کشیده (Prolate)')];
+}
+function lobeCount(){return P.mode==='hypo'?P.R/g:(P.R+P.r)/g;}
+function caption(){
+ const p=n?t/tMax:0,{R,r,d,mode}=P,tn=typeNames()[1],lobes=lobeCount();
+ if(t>=tMax)return'منحنی بسته شد. ریاضی روشن است؛ معنای نمادین این الگو تفسیر ماست، نه ویژگی خود فرمول.';
+ if(p<.2)return`${tn}: ردی که نقطه‌ای روی چرخ کوچک می‌سازد، وقتی چرخ ${mode==='hypo'?'درون':'بیرون'} چرخ بزرگ می‌غلتد.`;
+ if(p<.45)return`نسبت R به r برابر ${R/g}:${r/g} است؛ منحنی ${lobes} لوب دارد.`;
+ if(p<.7)return d<r?`d=${d} از r=${r} کمتر است: منحنی نرم و کوتاه می‌ماند.`:d===r?`d برابر r است: نوک‌های تیز (cusp) پدید می‌آید.`:`d=${d} از r=${r} بیشتر است: حلقه‌های کوچک پدید می‌آید.`;
+ return`پس از ${r/g} دور گردش مرکز چرخ متحرک، مسیر به نقطهٔ آغاز برمی‌گردد.`;
+}
+function wrap(txt,mw){
+ const words=txt.split(' '),lines=[];let current='';
+ for(const word of words){const candidate=current?current+' '+word:word;if(ctx.measureText(candidate).width>mw&&current){lines.push(current);current=word;}else current=candidate;}
+ if(current)lines.push(current);return lines;
+}
+function addPoint(at){
+ if(n>=MAX_POINTS)return;
+ const q=pos(at);X[n]=q[0];Y[n]=q[1];Z[n]=q[2];n++;
+}
+function frame(ts){
+ const dt=last?Math.min(.05,Math.max(0,(ts-last)/1000)):0;last=ts;
+ const w=cv.width,h=cv.height,u=Math.min(w,h)/36;
+ if($('view').value==='3d')ay+=dt*.4;
+ if(t<tMax&&n<MAX_POINTS){
+  if(n===0)addPoint(0);
+  const nt=Math.min(tMax,t+P.s*dt*.5*(1+P.R/P.r/6));
+  while(t+STEP<nt&&n<MAX_POINTS){t+=STEP;addPoint(t);}
+  if(nt>=tMax){t=tMax;addPoint(t);}
+  else t=nt;
+ }else if(P.auto&&!autoTimer){autoTimer=setTimeout(()=>{autoTimer=0;if(P.auto)applyPreset(Math.floor(Math.random()*PRESETS.length));},2500);}
+ const pal=PAL[$('pal').value],tr=$('trail').value,v3=$('view').value==='3d';
+ const gr=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h)*.62);gr.addColorStop(0,pal.bg[0]);gr.addColorStop(1,pal.bg[1]);ctx.fillStyle=gr;ctx.fillRect(0,0,w,h);
+ const k=scale(),cx=w/2,cy=h/2;
+ if(v3){for(let i=0;i<n;i++)proj(i);}
+ else{for(let i=projectedCount;i<n;i++)proj(i);projectedCount=n;}
+ ctx.lineCap='round';ctx.lineJoin='round';
+ const chunk=(tr==='full'||tr==='ribbon')?Math.max(6,Math.ceil(n/350)):tr==='dots'?5:8;
+ const from=tr==='comet'?Math.max(0,n-(v3?2400:1100)):0,total=Math.max(1,tMax/STEP);
+ for(let a=from;a<n-1;a+=chunk){
+  const b=Math.min(n-1,a+chunk),p=Math.min(1,a/total);
+  let alpha=1;if(tr==='comet')alpha=Math.pow((a-from)/Math.max(1,n-from),1.6);if(tr==='ghost'){const W=v3?1500:700;alpha=a>n-W?.25+.75*(1-(n-a)/W):.2;}
+  const depth=v3?Math.max(0,Math.min(1,(PF[a]-.8)/.45)):.5;
+  const hue=pal.h[0]+(pal.h[1]-pal.h[0])*p,l=pal.l+(v3?(depth-.5)*30:12*Math.sin(p*20));
+  const col=`hsla(${hue},${pal.s}%,${l}%,${v3?alpha*(.4+.6*depth):alpha})`;
+  ctx.strokeStyle=col;ctx.fillStyle=col;
+  ctx.lineWidth=Math.max(1.6,w/540)*(v3?.6+depth*1.1:1)*(tr==='ribbon'?2.4:1);
+  const glow=(tr==='ribbon'?.5:0)+(pal.neon?.7:0)+(v3?depth*.6:0);ctx.shadowColor=col;ctx.shadowBlur=glow?u*glow:0;
+  if(tr==='dots'){ctx.beginPath();ctx.arc(cx+PX[a]*k,cy+PY[a]*k,Math.max(2,w/330)*(v3?.5+depth:1),0,Math.PI*2);ctx.fill();continue;}
+  ctx.beginPath();ctx.moveTo(cx+PX[a]*k,cy+PY[a]*k);for(let i=a+1;i<=b;i++)ctx.lineTo(cx+PX[i]*k,cy+PY[i]*k);ctx.stroke();
+  if(v3){const floorY=cy+ext*k*1.05,floorScale=ext*k*.5;ctx.save();ctx.shadowBlur=0;ctx.globalAlpha=.2;ctx.lineWidth*=.7;ctx.beginPath();ctx.moveTo(cx+PX[a]*k,floorY+(PF[a]-1)*floorScale);for(let i=a+1;i<=b;i++)ctx.lineTo(cx+PX[i]*k,floorY+(PF[i]-1)*floorScale);ctx.stroke();ctx.restore();}
+ }
+ ctx.shadowBlur=0;
+ if(n>0){ctx.fillStyle='#fff';ctx.shadowColor='#fff';ctx.shadowBlur=u;ctx.beginPath();ctx.arc(cx+PX[n-1]*k,cy+PY[n-1]*k,u*.28,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;}
+ if(P.gears&&!v3&&t<tMax){const {R,r,mode}=P,c=mode==='hypo'?R-r:R+r,mx=cx+c*Math.cos(t)*k,my=cy+c*Math.sin(t)*k;
+  ctx.lineWidth=Math.max(1.5,w/700);ctx.strokeStyle='rgba(243,236,255,.35)';ctx.beginPath();ctx.arc(cx,cy,R*k,0,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle='rgba(232,196,106,.75)';ctx.beginPath();ctx.arc(mx,my,r*k,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(mx,my);if(n)ctx.lineTo(cx+PX[n-1]*k,cy+PY[n-1]*k);ctx.stroke();}
+ if(P.fm){const hypo=P.mode==='hypo',c=hypo?'(R−r)':'(R+r)',sign=hypo?'+':'−';
+  const lines=[typeNames()[0],`x(t) = ${c}·cos t ${sign} d·cos(${c}t/r)`,`y(t) = ${c}·sin t − d·sin(${c}t/r)`,`R=${P.R}  r=${P.r}  d=${P.d}   gcd=${g}   lobes=${lobeCount()}`];
+  ctx.direction='ltr';ctx.textAlign='left';ctx.textBaseline='top';const fs=u*.85,lh=fs*1.5;ctx.font=`400 ${fs}px Vazirmatn,Tahoma`;
+  const bw=Math.max(...lines.map(s=>ctx.measureText(s).width))+u*1.4;ctx.fillStyle='rgba(10,5,22,.55)';ctx.fillRect(u*.6,u*.6,Math.min(bw,w-u*1.2),lh*4+u*.8);
+  lines.forEach((s,i)=>{ctx.fillStyle=i===0?'#e8c46a':'#f3ecff';ctx.font=`${i===0?700:400} ${fs}px Vazirmatn,Tahoma`;ctx.fillText(s,u*1.2,u+i*lh,w-u*2);});}
+ if(P.cap){ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='top';const fs=u*1.05,lh=fs*1.7;ctx.font=`700 ${fs}px Vazirmatn,Tahoma`;
+  const lines=wrap(caption(),w*.86),bh=lines.length*lh+u*1.2,by=h-bh-u*1.5;ctx.fillStyle='rgba(10,5,22,.62)';ctx.fillRect(w*.05,by,w*.9,bh);
+  ctx.fillStyle='#f3ecff';lines.forEach((s,i)=>ctx.fillText(s,w/2,by+u*.6+i*lh));}
+ requestAnimationFrame(frame);
+}
+function applyPreset(i){
+ const preset=PRESETS[i];if(!preset)return;
+ $('R').value=preset[1];$('r').value=preset[2];$('d').value=preset[3];$('mode').value=preset[4];$('pre').value=String(i);setup();
+}
+['R','r','d','s','mode','ar'].forEach(key=>$(key).addEventListener('input',()=>{if(key!=='s')$('pre').value='-1';setup();}));
+$('pre').addEventListener('change',e=>{const i=Number(e.target.value);if(Number.isInteger(i)&&i>=0)applyPreset(i);});
+$('again').addEventListener('click',setup);
+const toggle=(id,key,label)=>$(id).addEventListener('click',event=>{P[key]=!P[key];event.currentTarget.textContent=label+': '+(P[key]?'روشن':'خاموش');event.currentTarget.classList.toggle('on',P[key]);event.currentTarget.setAttribute('aria-pressed',String(P[key]));});
+toggle('auto','auto','پخش خودکار');toggle('gears','gears','چرخ‌دنده‌ها');toggle('fm','fm','فرمول');toggle('cap','cap','روایت');
+$('cleanBtn').addEventListener('click',()=>document.body.classList.add('clean'));
+$('clean').addEventListener('click',()=>document.body.classList.remove('clean'));
+$('rec').addEventListener('click',()=>{
+ const button=$('rec');
+ if(rec){rec.stop();return;}
+ if(typeof MediaRecorder==='undefined'||typeof cv.captureStream!=='function'){$('msg').textContent='ضبط داخلی در این مرورگر در دسترس نیست؛ از ضبط صفحهٔ دستگاه با «حالت ضبط تمام‌صفحه» استفاده کن.';return;}
+ try{
+  const mimeType=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(type=>MediaRecorder.isTypeSupported(type));
+  const options={videoBitsPerSecond:12e6};if(mimeType)options.mimeType=mimeType;
+  const recorder=new MediaRecorder(cv.captureStream(60),options);rec=recorder;chunks=[];
+  recorder.addEventListener('dataavailable',event=>{if(event.data.size)chunks.push(event.data);});
+  recorder.addEventListener('error',()=>{$('msg').textContent='هنگام ضبط ویدیو خطایی رخ داد. دوباره تلاش کن یا از ضبط صفحه استفاده کن.';});
+  recorder.addEventListener('stop',()=>{
+   const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});chunks=[];rec=null;
+   button.textContent='شروع ضبط ویدیو';button.classList.remove('on');
+   const video=$('pv');if(recordingUrl)URL.revokeObjectURL(recordingUrl);recordingUrl=URL.createObjectURL(blob);video.src=recordingUrl;video.style.display='block';
+  },{once:true});
+  recorder.start();button.textContent='توقف ضبط';button.classList.add('on');
+ }catch(error){rec=null;$('msg').textContent=`شروع ضبط ناموفق بود: ${error.message||'این مرورگر از ضبط پشتیبانی نمی‌کند.'}`;}
+});
+document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.tab,.pane').forEach(element=>element.classList.remove('on'));
+ document.querySelectorAll('.tab').forEach(tab=>tab.setAttribute('aria-selected','false'));
+ button.classList.add('on');button.setAttribute('aria-selected','true');$(button.dataset.t).classList.add('on');
+}));
+window.addEventListener('pagehide',()=>{if(autoTimer)clearTimeout(autoTimer);if(recordingUrl)URL.revokeObjectURL(recordingUrl);});
+setup();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
