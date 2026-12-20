@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title description">
+  <title id="title">نور چگونه پراکنده می‌شود؟</title>
+  <desc id="description">پرتوی نور به مولکول‌های هوا می‌تابد و نور آبی به همه‌سو پراکنده می‌شود.</desc>
+  <defs>
+    <radialGradient id="backgroundGlow">
+      <stop offset="0" stop-color="#123451" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#081827" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="incoming" x1="0" x2="1">
+      <stop stop-color="#FFD166" stop-opacity=".18"/>
+      <stop offset=".45" stop-color="#FFD166"/>
+      <stop offset="1" stop-color="#FFF2C6"/>
+    </linearGradient>
+    <linearGradient id="blueRay" x1="0" x2="1">
+      <stop stop-color="#62D9FF" stop-opacity=".96"/>
+      <stop offset="1" stop-color="#62D9FF" stop-opacity=".1"/>
+    </linearGradient>
+    <radialGradient id="molecule">
+      <stop stop-color="#F7FAFC"/>
+      <stop offset=".52" stop-color="#62D9FF"/>
+      <stop offset="1" stop-color="#2388B5" stop-opacity=".18"/>
+    </radialGradient>
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="rayGlow" x="-50%" y="-100%" width="200%" height="300%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="#081827"/>
+  <ellipse cx="648" cy="374" rx="585" ry="370" fill="url(#backgroundGlow)"/>
+  <circle cx="1176" cy="108" r="2" fill="#A7BED3" opacity=".48"/>
+  <circle cx="109" cy="202" r="2" fill="#A7BED3" opacity=".42"/>
+  <circle cx="1014" cy="587" r="2" fill="#A7BED3" opacity=".38"/>
+  <circle cx="214" cy="566" r="1.5" fill="#A7BED3" opacity=".42"/>
+  <circle cx="879" cy="194" r="1.5" fill="#A7BED3" opacity=".38"/>
+
+  <text x="1220" y="91" text-anchor="end" direction="rtl" unicode-bidi="plaintext"
+        fill="#F7FAFC" font-family="Noto Sans Arabic, Vazirmatn, Tahoma, sans-serif"
+        font-size="40" font-weight="700">نور چگونه پراکنده می‌شود؟</text>
+  <path d="M1085 116h135" stroke="#62D9FF" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <text x="1220" y="151" text-anchor="end" direction="rtl" unicode-bidi="plaintext"
+        fill="#A7BED3" font-family="Noto Sans Arabic, Vazirmatn, Tahoma, sans-serif"
+        font-size="23" font-weight="400">مولکول‌های هوا نور را به همه‌سو می‌فرستند</text>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M70 365H623" stroke="#FFD166" stroke-width="20" opacity=".12" filter="url(#rayGlow)"/>
+    <path d="M70 365H623" stroke="url(#incoming)" stroke-width="5"/>
+    <path d="M70 365H623" stroke="#FFF8E7" stroke-width="1.5" opacity=".9"/>
+    <path d="M624 365L1021 117" stroke="url(#blueRay)" stroke-width="3.5" filter="url(#rayGlow)"/>
+    <path d="M624 365L1118 213" stroke="url(#blueRay)" stroke-width="3"/>
+    <path d="M624 365L1190 305" stroke="url(#blueRay)" stroke-width="3.5" filter="url(#rayGlow)"/>
+    <path d="M624 365L1218 365" stroke="url(#blueRay)" stroke-width="3"/>
+    <path d="M624 365L1184 438" stroke="url(#blueRay)" stroke-width="3.5" filter="url(#rayGlow)"/>
+    <path d="M624 365L1088 540" stroke="url(#blueRay)" stroke-width="3"/>
+    <path d="M624 365L962 627" stroke="url(#blueRay)" stroke-width="3.5" filter="url(#rayGlow)"/>
+    <path d="M624 365L763 645" stroke="url(#blueRay)" stroke-width="2.5"/>
+    <path d="M624 365L490 589" stroke="#62D9FF" stroke-width="2" opacity=".55"/>
+    <path d="M624 365L442 247" stroke="#62D9FF" stroke-width="2" opacity=".55"/>
+  </g>
+
+  <g fill="none" stroke="#62D9FF" stroke-width="1.5" opacity=".26">
+    <path d="M219 292l61-46 60 41 70-56"/>
+    <path d="M258 453l66 40 77-24 47 48"/>
+    <path d="M791 269l64-45 60 27"/>
+    <path d="M829 471l55 36 67-21"/>
+  </g>
+  <g fill="url(#molecule)">
+    <circle cx="220" cy="292" r="7"/><circle cx="280" cy="246" r="8"/><circle cx="340" cy="287" r="6"/>
+    <circle cx="410" cy="231" r="8"/><circle cx="258" cy="453" r="8"/><circle cx="324" cy="493" r="6"/>
+    <circle cx="401" cy="469" r="9"/><circle cx="448" cy="517" r="6"/>
+    <circle cx="791" cy="269" r="8"/><circle cx="855" cy="224" r="6"/><circle cx="915" cy="251" r="9"/>
+    <circle cx="829" cy="471" r="7"/><circle cx="884" cy="507" r="9"/><circle cx="951" cy="486" r="6"/>
+    <circle cx="1061" cy="330" r="6"/><circle cx="1038" cy="407" r="7"/>
+  </g>
+
+  <circle cx="624" cy="365" r="33" fill="#62D9FF" opacity=".12" filter="url(#softGlow)"/>
+  <circle cx="624" cy="365" r="19" fill="#62D9FF" opacity=".2"/>
+  <circle cx="624" cy="365" r="11" fill="url(#molecule)" filter="url(#softGlow)"/>
+  <circle cx="624" cy="365" r="3" fill="#F7FAFC"/>
+
+  <path d="M70 665H1210" stroke="#A7BED3" stroke-width="1" opacity=".14"/>
+</svg>
