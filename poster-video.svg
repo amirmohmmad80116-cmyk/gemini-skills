@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#24352f"/>
+      <stop offset=".42" stop-color="#47633d"/>
+      <stop offset=".72" stop-color="#6b6637"/>
+      <stop offset="1" stop-color="#26304a"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#c9d6a7" stop-opacity=".25"/>
+      <stop offset=".58" stop-color="#a7b870" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="1080" height="1920" fill="url(#bg)"/>
+  <circle cx="540" cy="870" r="520" fill="url(#glow)"/>
+  <ellipse cx="540" cy="850" rx="390" ry="390" fill="#dfe6b8" opacity=".04" filter="url(#soft)"/>
+
+  <!-- top Instagram profile bar -->
+  <circle cx="62" cy="162" r="44" fill="#eef1e8"/>
+  <circle cx="62" cy="162" r="31" fill="none" stroke="#172d27" stroke-width="7"/>
+  <path d="M52 138 L78 152 L60 185 Z" fill="none" stroke="#172d27" stroke-width="7" stroke-linejoin="round"/>
+  <text x="130" y="150" fill="#fff" font-family="Noto Sans Arabic" font-size="38" font-weight="700">Amir Mohammad</text>
+  <text x="130" y="202" fill="#fff" font-family="Noto Sans Arabic" font-size="31" opacity=".82">پیشنهاد شده برای شما</text>
+  <rect x="790" y="116" width="220" height="94" rx="34" fill="#4b5f43" stroke="#dfe6c8" stroke-width="3"/>
+  <text x="900" y="178" text-anchor="middle" fill="#fff" font-family="Noto Sans Arabic" font-size="34" font-weight="700">دنبال کردن</text>
+  <g stroke="#fff" stroke-width="7" stroke-linecap="round">
+    <path d="M1035 142h23M1035 162h23M1035 182h23"/>
+  </g>
+
+  <!-- symbol constellation -->
+  <g fill="none" stroke="#e8edc9" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+    <g stroke-width="8">
+      <rect x="245" y="630" width="590" height="590" transform="rotate(0 540 925)" opacity=".88"/>
+      <rect x="245" y="630" width="590" height="590" transform="rotate(18 540 925)" opacity=".88"/>
+      <rect x="245" y="630" width="590" height="590" transform="rotate(36 540 925)" opacity=".88"/>
+      <rect x="245" y="630" width="590" height="590" transform="rotate(54 540 925)" opacity=".88"/>
+      <rect x="245" y="630" width="590" height="590" transform="rotate(72 540 925)" opacity=".88"/>
+    </g>
+  </g>
+
+  <!-- central HE -->
+  <g fill="#fff" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M450 780 C505 825 505 880 450 915 C505 950 505 1005 450 1050" fill="none"/>
+    <path d="M630 780 C575 825 575 880 630 915 C575 950 575 1005 630 1050" fill="none"/>
+    <path d="M450 780 C510 840 570 840 630 780" fill="none"/>
+    <path d="M450 1050 C510 990 570 990 630 1050" fill="none"/>
+  </g>
+  <text x="540" y="1135" text-anchor="middle" fill="#fff" font-family="Noto Sans Arabic" font-size="38" font-weight="700">HE</text>
+
+  <!-- orbiting glyphs -->
+  <g fill="none" stroke="#ecedcf" stroke-width="7" stroke-linecap="round" opacity=".95">
+    <circle cx="540" cy="480" r="24"/><circle cx="540" cy="480" r="8"/>
+    <circle cx="320" cy="570" r="34"/><path d="M292 570c20-28 48 28 28 0"/>
+    <circle cx="760" cy="570" r="34"/><path d="M732 570c20-28 48 28 28 0"/>
+    <circle cx="220" cy="770" r="30"/><path d="M220 740v60M190 770h60"/>
+    <circle cx="860" cy="770" r="30"/><path d="M860 740v60M830 770h60"/>
+    <circle cx="180" cy="980" r="30"/><path d="M150 980h60M180 950v60"/>
+    <circle cx="900" cy="980" r="30"/><path d="M870 980h60M900 950v60"/>
+    <circle cx="255" cy="1190" r="30"/><path d="M255 1160v60M225 1190h60"/>
+    <circle cx="825" cy="1190" r="30"/><path d="M825 1160v60M795 1190h60"/>
+    <circle cx="540" cy="1260" r="38"/><path d="M540 1222v76M502 1260h76"/>
+  </g>
+
+  <!-- Persian title -->
+  <text x="540" y="1450" text-anchor="middle" fill="#fff" font-family="Noto Sans Arabic" font-size="48" font-weight="700">پنج دُرج یا پنج نوع ثبت</text>
+  <text x="540" y="1510" text-anchor="middle" fill="#dde4cb" font-family="Noto Sans Arabic" font-size="31">از زبان و الفبا</text>
+
+  <!-- bottom navigation -->
+  <rect y="1780" width="1080" height="140" fill="#10212b"/>
+  <g fill="#fff">
+    <path d="M120 1838a30 30 0 1 1 60 0v34h-60z"/>
+    <rect x="286" y="1835" width="62" height="62" rx="17" fill="none" stroke="#fff" stroke-width="8"/>
+    <rect x="452" y="1835" width="62" height="62" rx="31" fill="none" stroke="#fff" stroke-width="8"/>
+    <path d="M618 1835h62v62h-62z" fill="none" stroke="#fff" stroke-width="8"/>
+    <circle cx="784" cy="1866" r="31" fill="none" stroke="#fff" stroke-width="8"/>
+    <circle cx="950" cy="1866" r="31" fill="none" stroke="#a26bff" stroke-width="8"/>
+  </g>
+  <rect y="1740" width="1080" height="180" fill="none" stroke="#fff" stroke-opacity=".05"/>
+</svg>
